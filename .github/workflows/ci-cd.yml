@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      security-events: write
 
     steps:
       - name: Checkout code
@@ -24,6 +25,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
+
+      - name: Run unit tests
+        run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
 
       - name: Build with Maven
         run: mvn --batch-mode --no-transfer-progress clean package
@@ -47,6 +58,7 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/g-timerkhan/simple-java-ci:latest
+
       - name: Test published image
         run: |
           docker pull ghcr.io/g-timerkhan/simple-java-ci:latest
