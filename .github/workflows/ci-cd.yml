@@ -47,3 +47,7 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/g-timerkhan/simple-java-ci:latest
+      - name: Test published image
+        run: |
+          docker pull ghcr.io/g-timerkhan/simple-java-ci:latest
+          docker run --rm ghcr.io/g-timerkhan/simple-java-ci:latest add 2 3
