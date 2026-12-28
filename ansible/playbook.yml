@@ -1,0 +1,32 @@
+---
+- name: Deploy simple-java-ci container
+  hosts: localhost
+  connection: local
+  become: yes
+
+  vars:
+    image: "ghcr.io/g-timerkhan/simple-java-ci:latest"
+    container_name: "simple-java-ci"
+
+  tasks:
+    - name: Pull Docker image
+      community.docker.docker_image:
+        name: "{{ image }}"
+        source: pull
+        force_source: no
+
+    - name: Check if container already exists
+      community.docker.docker_container_info:
+        name: "{{ container_name }}"
+      register: container_info
+
+    - name: Run container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image }}"
+        state: started
+        recreate: no
+        command: "add 2 3"
+        detach: no
+        cleanup: no
+      when: not container_info.exists

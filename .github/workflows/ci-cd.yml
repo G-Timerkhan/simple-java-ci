@@ -103,3 +103,19 @@ jobs:
         run: |
           docker pull ghcr.io/g-timerkhan/simple-java-ci:latest
           docker run --rm ghcr.io/g-timerkhan/simple-java-ci:latest add 2 3
+          deploy:
+            needs: build
+            runs-on: ubuntu-latest
+
+            steps:
+              - name: Checkout code
+                uses: actions/checkout@v4
+
+              - name: Install Ansible
+                run: |
+                  sudo apt-get update
+                  sudo apt-get install -y ansible
+
+              - name: Run Ansible playbook
+                run: |
+                  ansible-playbook -i ansible/inventory.ini ansible/playbook.yml
