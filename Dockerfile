@@ -6,7 +6,7 @@ COPY src ./src
 RUN mvn -B -DskipTests clean package
 
 # Stage 2: runtime
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/simple-java-ci-1.0-SNAPSHOT.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
