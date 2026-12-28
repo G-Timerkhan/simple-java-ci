@@ -103,7 +103,7 @@ jobs:
         run: |
           docker pull ghcr.io/g-timerkhan/simple-java-ci:latest
           docker run --rm ghcr.io/g-timerkhan/simple-java-ci:latest add 2 3
-          deploy:
+            deploy:
             needs: build
             runs-on: ubuntu-latest
 
